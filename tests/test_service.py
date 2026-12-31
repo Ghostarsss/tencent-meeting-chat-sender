@@ -80,7 +80,9 @@ def test_rate_limit_real_time_smoke():
         r1, _ = service.submit("one")
         r2, _ = service.submit("two")
         service.wait_for(r2.message_id, timeout=10)
-        assert time.monotonic() - start >= 0.3
+        # Allow timer-granularity slack (Windows CI measured 0.297s for a
+        # 0.3s interval); the fake-clock test above pins the exact value.
+        assert time.monotonic() - start >= 0.25
         assert service.get(r1.message_id).status == "sent"
     finally:
         service.stop()
