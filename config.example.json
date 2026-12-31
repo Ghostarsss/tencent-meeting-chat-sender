@@ -1,0 +1,22 @@
+{
+  "backend": "auto",
+  "bind_host": "127.0.0.1",
+  "bind_port": 27392,
+  "calibrated_icon_position": null,
+  "chat_icon_template_path": "",
+  "chat_input_automation_id": "",
+  "chat_input_class_name": "",
+  "chat_input_name": "In_the_meeting_chat_input",
+  "max_segment_chars": 500,
+  "min_send_interval_seconds": 2.0,
+  "panel_open_timeout_seconds": 3.0,
+  "retry_limit": 2,
+  "send_enabled": true,
+  "token": "",
+  "verify_timeout_seconds": 2.0,
+  "window_title_keywords": [
+    "腾讯会议",
+    "Tencent Meeting",
+    "VooV"
+  ]
+}
