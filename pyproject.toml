@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tencent-meeting-chat-sender"
+version = "0.1.0"
+description = "往腾讯会议会中聊天区发文字的本地发送组件（供 Agent 程序化调用）"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Windows GUI automation only; core service and tests need none of these.
+windows = [
+    "uiautomation>=2.0",
+    "opencv-python>=4.8",
+    "numpy>=1.26",
+    "pyautogui>=0.9",
+    "Pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+tencent-meeting-chat-sender = "tencent_meeting_chat_sender.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
